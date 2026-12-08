@@ -85,7 +85,7 @@ function render(){
  const sum=L.reduce((a,x)=>a+x.keb,0);
  $("st").innerHTML=`<b>${fmt(L.length)}</b> formasi · <b>${fmt(sum)}</b> kebutuhan dari <b>${new Set(L.map(x=>x.ins)).size}</b> instansi`;
  if(!L.length){$("out").innerHTML='<p class="e">Tidak ada formasi yang cocok. Coba ubah pilihan filter.</p>';return}
- let h="";I.forEach(g=>{const r=L.filter(x=>x.ins===g.n);if(!r.length)return;
+ let h="";I.forEach(g=>{const r=L.filter(x=>x.ins===g.n).sort((a,b)=>b.keb-a.keb);if(!r.length)return;
   h+=`<h2>${g.n}<small>${r.length} formasi · ${fmt(r.reduce((a,x)=>a+x.keb,0))} orang</small></h2>`;
   r.forEach(x=>h+=`<div class="r"><div class="n">${fmt(x.keb)}<i>orang</i></div><div><div class="j">${esc(x.jab)}</div><div class="u">${esc(x.unit)}</div><span class="t">${x.ipk==null?"IPK tidak dicantumkan":"IPK min. "+x.ipk}</span>${x.note?`<span class="t w">${x.note}</span>`:""}</div></div>`)});
  $("out").innerHTML=h}
