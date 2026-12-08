@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formasi CPNS 2026 · D4 TI</title>
+<meta name="claude:search" content="Daftar formasi CPNS 2026 untuk lulusan D4 Teknik Informatika, dikelompokkan per instansi. Pengguna bisa mencari jabatan atau unit kerja, memfilter instansi dan jabatan, serta memasukkan IPK untuk melihat formasi yang syaratnya terpenuhi. Tampilan daftar lowongan bergaya katalog dengan jumlah kebutuhan per formasi.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body><main>
+<h1>Formasi CPNS 2026<br>untuk D4 Teknik Informatika</h1>
+<p class="sub">Semua formasi dari daftar PDF, dikelompokkan per instansi.</p>
+<div class="f"><select id="jab"><option value="">Semua jabatan</option></select></div>
+<div class="ch" id="ins"></div><p class="st" id="st"></p><div id="out"></div>
+</main><script>
+const J={P:"Penelaah Teknis Kebijakan",H:"Pranata Hubungan Masyarakat Ahli Pertama",K:"Pranata Komputer Ahli Pertama",S:"Penata Kelola Sistem dan Teknologi Informasi",R:"Perencana Ahli Pertama",T:"Pengembang Teknologi Pembelajaran Ahli Pertama",Z:"Penata Perizinan Ahli Pertama",L:"Pranata Laboratorium Pendidikan Ahli Pertama"};
+const D={1:"Direktorat Jenderal Konservasi Sumber Daya Alam dan Ekosistem",2:"Direktorat Jenderal Pengelolaan Daerah Aliran Sungai dan Rehabilitasi Hutan",3:"Subbagian Tata Usaha",4:"Bagian Program, Evaluasi, Hukum, dan Kerja Sama Teknik",5:"Direktorat Jenderal Penataan Ruang Laut",6:"Direktorat Jenderal Pengelolaan Kelautan",7:"Direktorat Jenderal Pendidikan Anak Usia Dini, Pendidikan Dasar, dan Pendidikan Nonformal dan Informal",8:"Direktorat Jenderal Guru dan Tenaga Kependidikan",9:"Direktorat Jenderal Pendidikan Menengah dan Pendidikan Khusus",a:"Badan Kebijakan Pendidikan Dasar dan Menengah",b:"Direktorat Jenderal Lahan dan Irigasi Pertanian",c:"Balai Pengelolaan Lahan dan Irigasi Pertanian",d:"Direktorat Jenderal Tanaman Pangan",e:"Balai Penjaminan Mutu Pendidikan Provinsi",f:"Sekretariat Direktorat Jenderal",g:"Direktorat Jenderal Pengelolaan Hutan Lestari",h:"Balai Taman Nasional",i:"Lembaga Layanan Pendidikan Tinggi",j:"Balai Pengelolaan Daerah Aliran Sungai",k:"Balai Guru dan Tenaga Kependidikan Provinsi",l:"Balai Besar Pengembangan Penjaminan Mutu Pendidikan Vokasi",m:"Sekretariat Jenderal",n:"Inspektorat Jenderal | Sekretariat Inspektorat Jenderal",o:"Pusat Data dan Teknologi Informasi"};
+const prov3="Aceh,Bali,Bangka Belitung,Banten,Bengkulu,D.I. Yogyakarta,Daerah Khusus Jakarta,Gorontalo,Jambi,Jawa Barat,Jawa Tengah,Jawa Timur,Kalimantan Barat,Kalimantan Selatan,Kalimantan Tengah,Kalimantan Timur,Kalimantan Utara,Kepulauan Riau,Lampung,Maluku,Maluku Utara,Nusa Tenggara Barat,Nusa Tenggara Timur,Riau,Sulawesi Barat,Sulawesi Selatan,Sulawesi Tengah,Sulawesi Tenggara,Sulawesi Utara,Sumatera Barat,Sumatera Selatan,Sumatera Utara".split(",");
+const prov2="Papua,Papua Barat,Papua Barat Daya,Papua Pegunungan,Papua Selatan,Papua Tengah".split(",");
+const bgn=[...prov3.map(p=>[p,3]),...prov2.map(p=>[p,2])].sort().map(([p,k])=>["P","KPPG Kelas I "+p+" | Bagian Umum dan Ketatausahaan",k]);
+const TN=s=>s.split(",").map(x=>["H","~1 | ~h "+x+" | ~3",1]);
+const I=[
+{n:"Badan Gizi Nasional",ipk:3,d:bgn},
+{n:"Badan Intelijen Negara",ipk:3.3,d:[["Penelaah Teknis Intelijen","Deputi Bidang Kontra Intelijen | Direktorat Kontra Terorisme | Subdirektorat Kerjasama Operasi Intelijen",1]]},
+{n:"Badan Pengawasan Keuangan dan Pembangunan",ipk:3,d:[["Auditor Ahli Pertama","BPKP",225],["P","BPKP",69],["H","BPKP",47]]},
+{n:"Kementerian Hukum",ipk:null,d:[["Penata Kelola Informatika SPBE Ahli Pertama","Kantor Wilayah",32],["Penata Kelola Informatika SPBE Ahli Pertama","Unit Utama",38],["K","Kantor Wilayah",80],["K","Unit Utama",106]]},
+{n:"Kementerian Imigrasi",ipk:2.75,d:[["Manggala Informatika Ahli Pertama","Unit Pusat 1",2]]},
+{n:"Kementerian Kehutanan",ipk:3,d:[
+["H","~m | Biro Hubungan Masyarakat dan Kerja Sama Luar Negeri | Bagian Pelayanan dan Penyajian Informasi Publik",4],
+...TN("Gunung Palung,Kelimutu,Tesso Nilo").map(x=>(x[2]=2,x)),
+["H","~1 | ~f Konservasi Sumber Daya Alam dan Ekosistem | ~4",2],["H","~2 | ~j Bone Limboto | ~3",2],["H","~2 | ~j Ketahun | ~3",2],["H","~2 | ~f Pengelolaan Daerah Aliran Sungai dan Rehabilitasi Hutan | ~4",2],["H","~m | Biro Umum | Bagian Tata Usaha Pimpinan",2],
+["K","Pusat Data dan Informasi | Bidang Pengelolaan Teknologi Informasi dan Komunikasi",2],
+["H","Badan Penyuluhan dan Pengembangan Sumber Daya Manusia | Sekolah Menengah Kejuruan Kehutanan Negeri Samarinda | ~3",1],
+["H","~1 | Balai Besar Taman Nasional Bromo Tengger Semeru | Bagian Tata Usaha",1],["H","~1 | Balai Besar Taman Nasional Gunung Leuser | Bagian Tata Usaha",1],
+["H","~1 | Balai Konservasi Sumber Daya Alam Bengkulu | ~3",1],["H","~1 | Balai Konservasi Sumber Daya Alam Yogyakarta | ~3",1],
+...TN("Gunung Rinjani,Kutai,Meru Betiri,Wasur"),
+["H","~1 | ~f Konservasi Sumber Daya Alam dan Ekosistem | Bagian Keuangan, Sumber Daya Manusia, Organisasi, dan Tata Laksana",1],
+["H","~2 | ~j Barito | ~3",1],["H","~2 | ~j Krueng Aceh | ~3",1],["H","~g | Balai Pengelolaan Hutan Lestari Wilayah XVIII | ~3",1],["H","~g | ~f Pengelolaan Hutan Lestari | ~4",1],
+["H","Direktorat Jenderal Perhutanan Sosial | ~f Perhutanan Sosial | ~4",1],["H","Direktorat Jenderal Planologi Kehutanan | Balai Pemantapan Kawasan Hutan Wilayah V | ~3",1],
+["H","~n | Bagian Umum dan Kepatuhan Internal",1],["H","Pusat Data dan Informasi | Bidang Pengelolaan Data dan Informasi",1],
+["H","~m | Biro Hukum | Bagian Advokasi dan Peraturan Perundang-Undangan",1],["H","~m | Biro Perencanaan | Bagian Rencana, Program dan Anggaran",1],
+["K","Badan Penyuluhan dan Pengembangan Sumber Daya Manusia | Sekretariat Badan Penyuluhan dan Pengembangan Sumber Daya Manusia | ~3",1],
+["K","~1 | ~f Konservasi Sumber Daya Alam dan Ekosistem | ~3",1],["K","Direktorat Jenderal Penegakan Hukum Kehutanan | ~f Penegakan Hukum Kehutanan | ~3",1],
+["K","~2 | ~f Pengelolaan Daerah Aliran Sungai dan Rehabilitasi Hutan | ~3",1],["K","~g | ~f Pengelolaan Hutan Lestari | ~3",1],
+["K","Direktorat Jenderal Perhutanan Sosial | ~f Perhutanan Sosial | ~3",1],["K","Direktorat Jenderal Planologi Kehutanan | ~f Planologi Kehutanan | ~3",1],
+["K","~n | ~3",1],["K","~m | Biro Sumber Daya Manusia dan Organisasi | Bagian Administrasi Sumber Daya Manusia",1]]},
+{n:"Kementerian Kelautan dan Perikanan",ipk:null,d:[
+["Penata Kelola Kelautan dan Perikanan","Direktorat Jenderal Pengawasan Sumber Daya Kelautan dan Perikanan | Direktorat Pengendalian Operasi Armada",5],
+["Analis Sumber Daya Manusia Aparatur Ahli Pertama","~6 | Balai Pengelolaan Kelautan Denpasar | ~3",1],
+["Z","~5 | Direktorat Pemanfaatan Ruang Kolom Perairan dan Dasar Laut",1],["Z","~5 | Direktorat Perencanaan Ruang Perairan",1],["Z","~6 | Balai Pengelolaan Kelautan Denpasar",1],["Z","~6 | Balai Pengelolaan Kelautan Pontianak",1],["Z","~6 | Direktorat Pesisir dan Pulau-Pulau Kecil",1],["Z","~6 | Loka Pengelolaan Kelautan Pekanbaru",1],
+["K","Badan Pengendalian dan Pengawasan Mutu Hasil Kelautan dan Perikanan | Sekretariat Badan Pengendalian dan Pengawasan Mutu Hasil Kelautan dan Perikanan",1],
+["K","~5 | Balai Penataan Ruang Laut Makassar | ~3",1],["K","~5 | Balai Penataan Ruang Laut Padang | ~3",1],["K","~5 | Direktorat Pemanfaatan Ruang Pesisir dan Pulau-Pulau Kecil | ~3",1],["K","~5 | Direktorat Pembinaan Penataan Ruang Laut | ~3",1],["K","~5 | Direktorat Pengendalian Pemanfaatan Ruang Laut | ~3",1],
+["K","~6 | Balai Besar Produksi Garam Kupang",1],["K","~n",1],["K","~m | Biro Keuangan dan Barang Milik Negara | ~3",1],["K","~m | Biro Umum",1],["K","~m | Pusat Kebijakan Strategis | ~3",1]]},
+{n:"Kementerian Kependudukan dan Pembangunan Keluarga",ipk:3,d:[["K","Perwakilan BKKBN Provinsi Banten",1,null,"Syarat bahasa asing"]]},
+{n:"Kementerian Pendidikan Dasar dan Menengah",ipk:3,d:[
+["P","~7 | Direktorat Sekolah Dasar",6],["P","~8 | ~k Papua Barat",5],["P","~8 | ~k Riau | Subbagian Umum",5],["T","~9 | ~l Bisnis dan Pariwisata",5],["P","~9 | Direktorat Sekolah Menengah Atas",4],
+["Pengembang Buku Elektronik","~a | Pusat Perbukuan",4],["S","~m | ~o | Bidang Tata Kelola Sistem Pemerintahan Berbasis Elektronik dan Transformasi Digital",3],
+["P","~a | Pusat Asesmen Pendidikan | Balai Pengelolaan Pengujian Pendidikan",3],["P","~8 | ~k Nusa Tenggara Timur",2],["T","~8 | Balai Besar Guru dan Tenaga Kependidikan Provinsi Sumatera Utara",2],
+["R","~8 | ~k Riau | Subbagian Umum",2],["R","~7 | ~e Kalimantan Timur | Subbagian Umum",2],["R","~9 | ~l Bidang Bangunan dan Listrik | Bagian Tata Usaha",2],
+["S","~a | Pusat Perbukuan | ~3",1],["S","~a | Pusat Strategi Kebijakan Pendidikan | ~3",1],["S","~7 | ~e Nusa Tenggara Barat | Subbagian Umum",1],["S","~9 | ~l Bidang Mesin dan Teknik Industri | Bagian Tata Usaha",1],["S","~m | ~o",1],
+["P","Badan Pengembangan dan Pembinaan Bahasa | Sekretariat Badan Pengembangan dan Pembinaan Bahasa | Bagian Keuangan dan Umum",1],["T","~8 | Kantor Guru dan Tenaga Kependidikan Provinsi Kalimantan Utara",1],
+["R","Badan Pengembangan dan Pembinaan Bahasa | Balai Bahasa Provinsi Maluku Utara | Subbagian Umum",1],
+...["Kepulauan Riau","Maluku Utara","Papua Barat","Sulawesi Tengah"].map(p=>["R","~7 | ~e "+p+" | Subbagian Umum",1])]},
+{n:"Kementerian Pendidikan Tinggi, Sains, dan Teknologi",ipk:2.8,d:[
+["K","~m | ~o | Bidang Tata Kelola Sistem Pemerintahan Berbasis Elektronik dan Transformasi Digital",5],["P","Direktorat Jenderal Riset dan Pengembangan | Direktorat Bina Talenta Penelitian dan Pengembangan | ~3",2],
+["P","~n | Bagian Fasilitasi Tindak Lanjut Pelaporan Hasil Pengawasan",2],["K","Politeknik Negeri Jakarta | Unit Penunjang Akademik Teknologi Informasi dan Komunikasi",2],
+["Arsiparis Ahli Pertama","Politeknik Pertanian Negeri Payakumbuh | Bagian Akademik, Kemahasiswaan, dan Kerjasama",1],["S","~m | Biro Organisasi dan Sumber Daya Manusia | Bagian Manajemen Talenta",1],
+["S","~i Wilayah XVII | Bagian Umum",1],["R","~i Wilayah II | Bagian Umum",1],["K","Politeknik Negeri Cilacap | Unit Penunjang Akademik Teknologi Informasi dan Komunikasi",1],["K","~i Wilayah XII",1],
+["K","Akademi Komunitas Negeri Rejang Lebong | Subbagian Akademik dan Umum",1],["L","Politeknik Negeri Jakarta | Jurusan Teknik Grafika dan Penerbitan",1],
+["L","Politeknik Elektronika Negeri Surabaya | Jurusan Teknik Informatika dan Komputer (Program Studi Teknik Informatika PSDKU Lamongan)",1],["L","Politeknik Negeri Malang | Jurusan Teknologi Informasi",1]]},
+{n:"Kementerian Pertanian",ipk:3,d:[
+["K","~m | Biro Umum dan Pengadaan",5],["S","Badan Penyuluhan dan Pengembangan Sumber Daya Manusia Pertanian | Pusat Penilaian dan Pengembangan Kompetensi Aparatur Sipil Negara Pertanian",3],["S","~d | ~f Tanaman Pangan",2],
+...["Kelas I Bandung","Kelas I Jayapura","Kelas I Makassar","Kelas I Medan","Kelas I Palembang","Kelas II Banjarbaru","Kelas II Mataram"].map(x=>["K","~b | ~c "+x,2]),
+["K","~b | Direktorat Pelindungan dan Optimasi Lahan",2],["K","~b | Direktorat Pemetaan Lahan dan Irigasi Pertanian",2],["K","~b | ~f Lahan dan Irigasi Pertanian",2],
+["S","Direktorat Jenderal Perkebunan | Balai Besar Perbenihan dan Pelindungan Tanaman Perkebunan Surabaya",1],["S","~d | Balai Besar Pengembangan Pengujian Mutu Benih Tanaman Pangan dan Hortikultura",1],
+["S","~d | Direktorat Aneka Kacang dan Umbi",1],["S","~d | Direktorat Pelindungan Tanaman Pangan",1],["S","~d | Direktorat Perbenihan Tanaman Pangan",1],
+["H","Badan Perakitan dan Modernisasi Pertanian | Balai Besar Penerapan Modernisasi Pertanian Gorontalo",1],["H","Badan Perakitan dan Modernisasi Pertanian | Balai Besar Penerapan Modernisasi Pertanian Nusa Tenggara Timur",1]]}];
+const ALL=I.flatMap(g=>g.d.map(([j,u,k,ip,note])=>({ins:g.n,jab:J[j]||j,unit:u.replace(/~(\w)/g,(_,c)=>D[c]),keb:k,ipk:ip??g.ipk,note})));
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString("id-ID");
+const SEL=new Set();
+function chips(){$("ins").innerHTML=I.map(g=>`<button aria-pressed="${SEL.has(g.n)}" data-n="${g.n}">${g.n}</button>`).join("")+(SEL.size?'<button class="clr" data-n="">Tampilkan semua instansi</button>':"")}
+$("ins").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const n=b.dataset.n;if(!n)SEL.clear();else SEL.has(n)?SEL.delete(n):SEL.add(n);chips();render()});chips();
+[...new Set(ALL.map(x=>x.jab))].sort().forEach(j=>$("jab").add(new Option(j,j)));
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
+function render(){
+ const jab=$("jab").value;
+ const L=ALL.filter(x=>(!SEL.size||SEL.has(x.ins))&&(!jab||x.jab===jab));
+ const sum=L.reduce((a,x)=>a+x.keb,0);
+ $("st").innerHTML=`<b>${fmt(L.length)}</b> formasi · <b>${fmt(sum)}</b> kebutuhan dari <b>${new Set(L.map(x=>x.ins)).size}</b> instansi`;
+ if(!L.length){$("out").innerHTML='<p class="e">Tidak ada formasi yang cocok. Coba ubah pilihan filter.</p>';return}
+ let h="";I.forEach(g=>{const r=L.filter(x=>x.ins===g.n);if(!r.length)return;
+  h+=`<h2>${g.n}<small>${r.length} formasi · ${fmt(r.reduce((a,x)=>a+x.keb,0))} orang</small></h2>`;
+  r.forEach(x=>h+=`<div class="r"><div class="n">${fmt(x.keb)}<i>orang</i></div><div><div class="j">${esc(x.jab)}</div><div class="u">${esc(x.unit)}</div><span class="t">${x.ipk==null?"IPK tidak dicantumkan":"IPK min. "+x.ipk}</span>${x.note?`<span class="t w">${x.note}</span>`:""}</div></div>`)});
+ $("out").innerHTML=h}
+$("jab").addEventListener("input",render);render();
+</script></body></html>
